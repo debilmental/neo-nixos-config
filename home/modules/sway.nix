@@ -16,7 +16,7 @@
     config = rec {
       modifier = "Mod4";
       terminal = "foot";
-      menu = "foot -a launcher -e fsel";
+      menu = "foot --title launcher -e fsel";
 
       # Deixe comentado até ter uma imagem real no caminho escolhido:
       # output."*" = {
@@ -28,12 +28,19 @@
       #  xkb_variant = "abnt2";
       #};
 
+      input = {
+        "type:pointer" = {
+          accel_profile = "flat";
+          pointer_accel = "0";
+          };
+        };
+
       bars = [{ command = "waybar"; }];
 
       keybindings = pkgs.lib.mkOptionDefault {
         "${modifier}+d" = "exec ${menu}";
         "${modifier}+Return" = "exec ${terminal}";
-        "${modifier}+Shift+q" = "kill";
+        "${modifier}+q" = "kill";
         "Print" = "exec grim -g \"$(slurp)\" - | wl-copy";
       };
     };

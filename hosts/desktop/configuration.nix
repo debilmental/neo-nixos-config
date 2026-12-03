@@ -79,5 +79,42 @@
     noto-fonts-color-emoji
   ];
 
+  #PROS MEUS DRIVES POR ENQUANTO
+  # Enable read/write support for Windows NTFS drives
+  boot.supportedFilesystems = [ "ntfs" ];
+
+  fileSystems."/run/media/neo/hd1000" = {
+    device = "/dev/disk/by-uuid/0AFE5B2FFE5B1275";
+    fsType = "ntfs3";
+    options = [
+      "nofail"
+      "uid=1000"
+      "gid=100"
+      "rw"
+      "user"
+      "exec"
+      "umask=000"
+      "windows_names"
+      "prealloc"
+    ];
+  };
+
+  fileSystems."/run/media/neo/ssd480" = {
+    device = "/dev/disk/by-uuid/147E3DC47E3DA002";
+    fsType = "ntfs3";
+    options = [
+      "nofail"
+      "uid=1000"
+      "gid=100"
+      "rw"
+      "user"
+      "exec"
+      "umask=000"
+      "windows_names"
+      "prealloc"
+    ];
+  };
+
+
   system.stateVersion = "26.05"; # Mantenha a versão que veio no seu configuration.nix original!
 }
