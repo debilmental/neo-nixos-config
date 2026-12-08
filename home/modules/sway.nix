@@ -1,5 +1,11 @@
 { config, pkgs, ... }:
 
+let
+  # Referenciado direto do repositório: o Nix copia para o store, então o
+  # wallpaper também existe durante a checagem do sway no build.
+  wallpaper = ../../stuff/nix-wallpaper-nineish-dark-gray.png;
+
+in
 {
   home.pointerCursor = {
     enable = true;
@@ -12,30 +18,85 @@
 
   wayland.windowManager.sway = {
     enable = true;
-    checkConfig = false; # Evita falha no build por caminhos do home/wallpaper
     config = rec {
       modifier = "Mod4";
       terminal = "foot";
-      menu = "foot --title launcher -e fsel";
+      # app-id próprio para a regra de janela flutuante abaixo funcionar.
+      menu = "foot --app-id=launcher --title=launcher -e fsel --detach";
 
-      # Deixe comentado até ter uma imagem real no caminho escolhido:
-      # output."*" = {
-      #   bg = "/home/neo/Imagens/wallpaper.jpg fill";
-      # };
+      output."*" = {
+        bg = "${wallpaper} fill";
+      };
 
       #input."type:keyboard" = {
       #  xkb_layout = "br";
       #  xkb_variant = "abnt2";
       #};
 
-      input = {
-        "type:pointer" = {
-          accel_profile = "flat";
-          pointer_accel = "0";
-          };
-        };
+      input."type:pointer" = {
+        accel_profile = "flat";
+        pointer_accel = "0";
+      };
 
-      bars = [{ command = "waybar"; }];
+      fonts = {
+        names = [ "JetBrainsMono Nerd Font" ];
+        size = 10.0;
+      };
+
+      gaps = {
+        inner = 2;
+        outer = 2;
+      };
+
+      window = {
+        border = 2;
+        titlebar = false;
+      };
+      floating = {
+        border = 2;
+        titlebar = false;
+      };
+
+      colors = {
+        background = "#141514";
+        focused = {
+          border = "#ef944d";
+          childBorder = "#ef944d";
+          background = "#141514";
+          text = "#f4decd";
+          indicator = "#ef944d";
+        };
+        focusedInactive = {
+          border = "#1e1f1e";
+          childBorder = "#1e1f1e";
+          background = "#141514";
+          text = "#f4decd";
+          indicator = "#1e1f1e";
+        };
+        unfocused = {
+          border = "#1e1f1e";
+          childBorder = "#1e1f1e";
+          background = "#141514";
+          text = "#f4decd";
+          indicator = "#1e1f1e";
+        };
+        urgent = {
+          border = "#f16e65";
+          childBorder = "#f16e65";
+          background = "#141514";
+          text = "#f4decd";
+          indicator = "#f16e65";
+        };
+        placeholder = {
+          border = "#1e1f1e";
+          childBorder = "#1e1f1e";
+          background = "#141514";
+          text = "#f4decd";
+          indicator = "#1e1f1e";
+        };
+      };
+
+      bars = [ { command = "waybar"; } ];
 
       keybindings = pkgs.lib.mkOptionDefault {
         "${modifier}+d" = "exec ${menu}";
@@ -45,27 +106,13 @@
       };
     };
     extraConfig = ''
-      for_window [app_id="launcher"] floating enable, resize set 600 400, border pixel 2
+      # fsel abre flutuando no centro da tela.
+      for_window [app_id="launcher"] floating enable, resize set 900 600, move position center, border pixel 2
+
+      # pavucontrol abre flutuando (app_id no Wayland, class no XWayland).
+      for_window [app_id="pavucontrol"] floating enable, resize set 800 600, move position center, border pixel 2
+      for_window [class="pavucontrol"] floating enable, resize set 800 600, move position center, border pixel 2
     '';
   };
-
-  programs.waybar = {
-    enable = true;
-    settings = {
-      mainBar = {
-        layer = "top";
-        position = "top";
-        height = 30;
-        modules-left = [ "sway/workspaces" "sway/mode" ];
-        modules-center = [ "clock" ];
-        modules-right = [ "pulseaudio" "network" "cpu" "memory" "tray" ];
-        clock = {
-          format = "{:%d/%m %H:%M}";
-        };
-      };
-    };
-  };
-
-  home.packages = [ pkgs.fsel ];
   services.mako.enable = true;
 }

@@ -8,8 +8,10 @@
       set fish_greeting # Remove mensagem inicial
     '';
     shellAliases = {
-      rebuild = "sudo nixos-rebuild switch --flake ~/nixos#nixos";
+      rebuild = "git -C ~/nixos add -A && sudo nixos-rebuild switch --flake ~/nixos#nixos";
       update = "nix flake update --flake ~/nixos";
+      gadd = "git add -A";
+      gpush = "git push";
     };
   };
 
@@ -19,15 +21,15 @@
     enableFishIntegration = true; # Permite usar 'y' para sair do Yazi já no diretório selecionado
   };
 
-  # Editor Vis e dependências de visualização do Yazi
+  # Dependências de visualização do Yazi
   home.packages = with pkgs; [
-    vis
     ffmpegthumbnailer # Miniaturas de vídeo no Yazi
-    poppler           # Preview de PDF no Yazi
-    fd                # Busca rápida
-    ripgrep           # Busca dentro de arquivos
-    fzf               # Fuzzy finder
-    zoxide            # Navegação inteligente de pastas (cd turbinado)
+    poppler # Preview de PDF no Yazi
+    fd # Busca rápida
+    ripgrep # Busca dentro de arquivos
+    fzf # Fuzzy finder
+    zoxide # Navegação inteligente de pastas (cd turbinado)
+    opencode # Agente de programação no terminal (OpenCode v2)
   ];
 
   programs.zoxide = {
