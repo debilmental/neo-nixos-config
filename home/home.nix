@@ -13,6 +13,7 @@
     ./modules/sway.nix
     ./modules/terminal.nix
     ./modules/vis.nix
+    ./modules/yazi.nix
     ./modules/waybar.nix
   ];
 
@@ -22,9 +23,17 @@
   home.username = "neo";
   home.homeDirectory = "/home/neo";
 
+  home.sessionVariables = {
+    EDITOR = "vis";
+    VISUAL = "vis";
+  };
+
   home.packages = with pkgs; [
     git
     vesktop
+    heroic
+    inkscape
+    kdePackages.kdenlive
 
     # YouTube Music: cliente desktop nativo (ytm-rs, binário pré-compilado do release)
     # e cliente TUI (ytm-player).
@@ -43,7 +52,7 @@
     # Minecraft: fork do Prism com conta offline e Ely.by integrado.
     (pkgs.callPackage ../pkgs/freesmlauncher.nix { })
   ];
-
+  
   programs.home-manager.enable = true;
   home.stateVersion = "26.05"; # Mesma versão do configuration.nix
 }

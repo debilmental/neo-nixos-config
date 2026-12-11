@@ -48,7 +48,6 @@ in
         vis:command("set showtabs false")
         vis:command("set expandtab on")
         vis:command("set shell /bin/sh")
-        vis:map(vis.modes.VISUAL, " y", '"+y"')
         vis:map(vis.modes.NORMAL, " fm", function()
           local path = vis.win.file.path
           if path then

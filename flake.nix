@@ -9,6 +9,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nix-yazi-plugins = {
+      url = "github:lordkekz/nix-yazi-plugins";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     radmin-vpn-linux = {
       url = "github:baptisterajaut/radmin-vpn-linux";
       inputs.nixpkgs.follows = "nixpkgs";
