@@ -1,5 +1,5 @@
 {
-  description = "Configuração modular do NixOS";
+  description = "Modular NixOS configuration";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -19,13 +19,18 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Cliente TUI do YouTube Music (empacotado pelo próprio projeto em flake).
-    # ytm-rs é usado como binário pré-compilado; veja pkgs/ytm-rs-bin.nix.
+    # YouTube Music TUI client, packaged as a flake by the project.
     ytm-player = {
       url = "github:peternaame-boop/ytm-player";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Noctalia family. Each input keeps its own locked nixpkgs so the
+    # noctalia Cachix cache can be used; do not add `nixpkgs.follows` here.
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
+    luciole.url = "github:noctalia-dev/luciole/cachix";
+    noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter/cachix";
   };
 
   outputs =
@@ -46,7 +51,6 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.users.neo = import ./home/home.nix;
-            # Deixa os flakes de inputs (ytm-rs, ytm-player, ...) disponíveis nos módulos home.
             home-manager.extraSpecialArgs = { inherit inputs; };
           }
         ];

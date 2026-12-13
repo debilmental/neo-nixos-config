@@ -1,8 +1,8 @@
-# Freesm Launcher — fork do Prism Launcher com Ely.by nativo e modo offline.
+# Freesm Launcher — Prism Launcher fork with native Ely.by support and offline mode.
 #
-# O pacote oficial do projeto no flake compila do zero (não há cache binário),
-# então usamos o AppImage pré-compilado do release mais recente e o envolvemos
-# com appimageTools. Isso baixa ~113 MiB em vez de compilar o launcher inteiro.
+# The project's official flake package builds from source (no binary cache), so
+# we wrap the prebuilt AppImage from the latest release with appimageTools.
+# This downloads ~113 MiB instead of building the whole launcher.
 {
   lib,
   fetchurl,

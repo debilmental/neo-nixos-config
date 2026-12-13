@@ -1,13 +1,6 @@
-{
-  config,
-  pkgs,
-  lib,
-  ...
-}:
+{ pkgs, lib, ... }:
 
 let
-  visConfigDir = "${config.xdg.configHome}/vis";
-
   plugins = {
     "vis-modal" = ./../vis/plugins/vis-modal;
     "vis-autoclose" = ./../vis/plugins/vis-autoclose;
@@ -19,13 +12,12 @@ in
 {
   home.packages = [ pkgs.vis ];
 
-  # daccfiles vis config updated for current vis, plus plugins:
-  # modal, autoclose, colorizer, filename completion, cursors and diredit.
+  # Based on the daccfiles vis config, plus plugins:
+  # modal, autoclose, colorizer, filename completion and diredit.
   xdg.configFile = {
     "vis/visrc.lua".text = ''
       require('vis')
 
-      -- plugins --
       local autoclose = require('plugins/vis-autoclose')
       local colorizer = require('plugins/vis-colorizer')
       colorizer.three = false
@@ -34,12 +26,10 @@ in
       local diredit = require('plugins/vis-diredit')
       require('plugins/vis-modal')
 
-      -- global
       vis.events.subscribe(vis.events.INIT, function()
         vis:command("set theme caelus")
       end)
 
-      -- per-window
       vis.events.subscribe(vis.events.WIN_OPEN, function(win)
         vis:command("set tabwidth 2")
         vis:command("set numbers true")

@@ -1,5 +1,5 @@
-# ytm-rs pré-compilado (release oficial), para não compilar o Rust com LTO no rebuild.
-# Baseado no linux/package.nix do próprio projeto, mas usando o binário do release.
+# Prebuilt ytm-rs release, to avoid compiling Rust with LTO on every rebuild.
+# Based on the project's linux/package.nix, but using the release binary.
 {
   lib,
   stdenv,
@@ -79,8 +79,8 @@ stdenv.mkDerivation {
     runHook postInstall
   '';
 
-  # Bibliotecas carregadas em tempo de execução (tray, Wayland/X11, WebKitGTK, GStreamer)
-  # e o `parec` do PulseAudio, usado pelo "Recognize song".
+  # Runtime libraries (tray, Wayland/X11, WebKitGTK, GStreamer) and
+  # PulseAudio's `parec`, used by "Recognize song".
   preFixup = ''
     gappsWrapperArgs+=(
       --prefix LD_LIBRARY_PATH : "${

@@ -1,29 +1,54 @@
-{ config, pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [
+    ./hardware-configuration.nix
+    inputs.umbriel.nixosModules.default
+    inputs.noctalia-greeter.nixosModules.default
+  ];
 
   # Nix
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-  nixpkgs.config.allowUnfree = true; # Steam e drivers proprietários
+  nix.settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    ];
+  };
+  nixpkgs.config.allowUnfree = true; # Steam and proprietary drivers
 
   # Boot
-  boot.loader = {
-    efi.canTouchEfiVariables = true;
-    grub = {
-      enable = true;
-      devices = [ "nodev" ];
-      efiSupport = true;
-      useOSProber = true; # dual-boot com Windows
+  boot = {
+    loader = {
+      efi.canTouchEfiVariables = true;
+      grub = {
+        enable = true;
+        devices = [ "nodev" ];
+        efiSupport = true;
+        useOSProber = true; # Dual-boot with Windows
+      };
     };
+
+    supportedFilesystems = [ "ntfs" ];
+
+    plymouth = {
+      enable = true;
+      theme = "bgrt";
+    };
+
+    # Silent boot
+    consoleLogLevel = 3;
+    kernelParams = [
+      "quiet"
+      "rd.udev.log_level=3"
+      "rd.systemd.show_status=auto"
+    ];
   };
 
-  boot.supportedFilesystems = [ "ntfs" ];
-
-  # Rede e localização
+  # Network and locale
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
   time.timeZone = "America/Sao_Paulo";
@@ -41,14 +66,14 @@
     LC_TIME = "pt_BR.UTF-8";
   };
 
-  # Áudio (PipeWire)
+  # Audio (PipeWire)
   services.pipewire = {
     enable = true;
     alsa.enable = true;
     pulse.enable = true;
   };
 
-  # Desktop: XFCE como fallback e Sway como sessão principal
+  # Desktop: XFCE as fallback, Sway as the main session
   services.xserver = {
     enable = true;
     desktopManager.xfce.enable = true;
@@ -59,18 +84,31 @@
     wrapperFeatures.gtk = true;
   };
 
-  # Flatpak: usado para o Stud (launcher de Roblox), que ainda não tem
-  # pacote funcional no nixpkgs.
+  # Noctalia family: Umbriel session, Noctalia shell, Luciole and Greeter.
+  # Sway remains a separate session with its own config untouched.
+  programs.umbriel.enable = true;
+
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+    settings.keyboard.layout = "us";
+  };
+
+  services.gvfs.enable = true; # Luciole trash and remote folders
+  services.upower.enable = true;
+  services.power-profiles-daemon.enable = true;
+  hardware.bluetooth.enable = true;
+
+  # Flatpak is used for Stud (Roblox launcher), which has no working
+  # nixpkgs package yet.
   services.flatpak.enable = true;
 
-  # Steam
   programs.steam = {
     enable = true;
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
   };
 
-  # Teclado: Caps Lock vira Esc e Esc vira Enter
+  # Keyboard: Caps Lock becomes Esc and Esc becomes Enter
   services.keyd = {
     enable = true;
     keyboards.default = {
@@ -82,7 +120,7 @@
     };
   };
 
-  # Shell e usuário
+  # Shell and user
   programs.fish.enable = true;
 
   users.users.neo = {
@@ -95,16 +133,16 @@
     ];
   };
 
-  # Fontes essenciais (Waybar e Yazi)
+  # Required by Waybar and Yazi
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
     noto-fonts-color-emoji
   ];
 
-  # Unidades NTFS compartilhadas com o Windows.
-  # Não use a opção "windows_names": o ntfs3 rejeita o caractere ':' que o
-  # Proton/Wine usa em dosdevices/c: e dosdevices/s:, e os jogos fecham logo
-  # após mostrar "Running" (EINVAL).
+  # NTFS partitions shared with Windows.
+  # Do not enable "windows_names": ntfs3 rejects the ':' that Proton/Wine uses
+  # in dosdevices/c: and dosdevices/s:, making games close right after showing
+  # "Running" (EINVAL).
   fileSystems =
     let
       ntfsOptions = [

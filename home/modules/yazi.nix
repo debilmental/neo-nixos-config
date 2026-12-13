@@ -1,4 +1,4 @@
-{ inputs, config, pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 {
   imports = [
@@ -7,6 +7,7 @@
 
   programs.yazi = {
     enable = true;
+    enableFishIntegration = true; # 'y' exits into the selected directory
     settings = {
       mgr = {
         show_hidden = true;
@@ -23,20 +24,18 @@
         ];
       };
     };
-  };
 
-  programs.yazi.yaziPlugins = {
-    enable = true;
-    plugins = {
-      copy-file-contents.enable = true;
-      full-border = {
-        enable = true;
-      };
+    yaziPlugins = {
+      enable = true;
+      plugins = {
+        copy-file-contents.enable = true;
+        full-border.enable = true;
 
-      relative-motions = {
-        enable = true;
-        show_numbers = "relative_absolute";
-        show_motion = true;
+        relative-motions = {
+          enable = true;
+          show_numbers = "relative_absolute";
+          show_motion = true;
+        };
       };
     };
   };

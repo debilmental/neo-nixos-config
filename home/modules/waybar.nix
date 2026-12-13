@@ -47,21 +47,22 @@ in
       ];
       modules-center = [ "clock" ];
       modules-right = [
+        "tray"
         "cpu"
         "memory"
         "pulseaudio"
-        "tray"
         "custom/power"
       ];
 
       "sway/workspaces" = {
+        "all-outputs" = true;
         "format" = "{name}";
         "persistent_workspaces" = {
-          "1" = [];
-          "2" = [];
-          "3" = [];
-          "4" = [];
-          "5" = [];
+          "1" = [ ];
+          "2" = [ ];
+          "3" = [ ];
+          "4" = [ ];
+          "5" = [ ];
         };
       };
 
@@ -86,21 +87,21 @@ in
       };
 
       cpu = {
-        format = "{usage}% ";
+        format = " {usage}%";
         tooltip = false;
       };
 
       memory = {
-        format = "{}% ";
+        format = " {}%";
       };
 
       pulseaudio = {
-        scroll-step = 1;
-        format = "{volume}% {icon} {format_source}";
+        scroll-step = 2;
+        format = "{icon} {volume}%";
         format-bluetooth = "{volume}% {icon} {format_source}";
         format-bluetooth-muted = " {icon} {format_source}";
         format-muted = " {format_source}";
-        format-source = "{volume}% ";
+        format-source = "";
         format-source-muted = "";
         format-icons = {
           headphone = "";

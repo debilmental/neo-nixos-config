@@ -1,10 +1,9 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 let
-  # Referenciado direto do repositório: o Nix copia para o store, então o
-  # wallpaper também existe durante a checagem do sway no build.
+  # Referenced directly from the repo: Nix copies it to the store, so the
+  # wallpaper is also available during Sway's build check.
   wallpaper = ../../stuff/nix-wallpaper-nineish-dark-gray.png;
-
 in
 {
   home.pointerCursor = {
@@ -21,10 +20,10 @@ in
     theme = {
       name = "Colloid-Dark";
       package = pkgs.colloid-gtk-theme;
-      };
-      iconTheme = {
-        name = "Colloid-Dark";
-        package = pkgs.colloid-icon-theme;
+    };
+    iconTheme = {
+      name = "Colloid-Dark";
+      package = pkgs.colloid-icon-theme;
     };
   };
 
@@ -33,17 +32,12 @@ in
     config = rec {
       modifier = "Mod4";
       terminal = "foot";
-      # app-id próprio para a regra de janela flutuante abaixo funcionar.
+      # Dedicated app-id so the floating window rule below matches.
       menu = "foot --app-id=launcher --title=launcher -e fsel --detach";
 
       output."*" = {
         bg = "${wallpaper} fill";
       };
-
-      #input."type:keyboard" = {
-      #  xkb_layout = "br";
-      #  xkb_variant = "abnt2";
-      #};
 
       input."type:pointer" = {
         accel_profile = "flat";
@@ -118,10 +112,10 @@ in
       };
     };
     extraConfig = ''
-      # fsel abre flutuando no centro da tela.
+      # fsel opens floating in the center of the screen.
       for_window [app_id="launcher"] floating enable, resize set 900 600, move position center, border pixel 2
 
-      # pavucontrol abre flutuando (app_id no Wayland, class no XWayland).
+      # pavucontrol opens floating (app_id on Wayland, class on XWayland).
       for_window [app_id="pavucontrol"] floating enable, resize set 800 600, move position center, border pixel 2
       for_window [class="pavucontrol"] floating enable, resize set 800 600, move position center, border pixel 2
     '';
