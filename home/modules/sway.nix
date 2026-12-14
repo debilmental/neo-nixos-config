@@ -15,17 +15,8 @@ in
     size = 24;
   };
 
-  gtk = {
-    enable = true;
-    theme = {
-      name = "Colloid-Dark";
-      package = pkgs.colloid-gtk-theme;
-    };
-    iconTheme = {
-      name = "Colloid-Dark";
-      package = pkgs.colloid-icon-theme;
-    };
-  };
+  # GTK/Qt/app theming lives in modules/theming.nix. Sway keeps its own
+  # compositor colors below so the Sway session remains independent.
 
   wayland.windowManager.sway = {
     enable = true;

@@ -3,22 +3,6 @@
 {
   home.packages = [ pkgs.fsel ];
 
-  # Desktop entry so the TUI player shows up in fsel (ytm-rs installs its own).
-  xdg.desktopEntries.ytm = {
-    name = "ytm";
-    genericName = "YouTube Music (TUI)";
-    comment = "YouTube Music client for the terminal";
-    exec = "ytm";
-    terminal = true;
-    categories = [
-      "AudioVideo"
-      "Audio"
-      "Player"
-    ];
-    icon = "audio-x-generic";
-    settings.Keywords = "youtube;music;ytm;player;tui;terminal;";
-  };
-
   xdg.configFile."fsel/config.toml".text = ''
     highlight_color = "Yellow"
     cursor = "█"

@@ -6,11 +6,19 @@
   programs.umbriel = {
     enable = true;
     settings = {
-      include.files = [ "${inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default}/share/umbriel/config.toml" ];
+      include = {
+        files = [
+          "${inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default}/share/umbriel/config.toml"
+        ];
+        # Noctalia writes ~/.config/umbriel/noctalia.toml. Keep it optional so
+        # Umbriel still starts before the first template application.
+        optional.files = [ "noctalia.toml" ];
+      };
       general.autostart = [ "noctalia" ];
       appearance = {
         corner_radius = 0;
-      }; 
+        border_width = 3;
+      };
       layout = {
         mode = "dwindle";
         gap = 3;
@@ -18,8 +26,8 @@
       input.keyboard.layout = "us";
       input.mouse.accel_profile = "flat";
       keybinds = {
-        "Mod+Return" = "spawn foot";
-        "Mod+E" = "spawn Luciole";
+        "Mod+Return" = "spawn kitty";
+        "Mod+E" = "spawn luciole";
         "Mod+Shift+M" = "workspace-set-layout toggle";
         "Alt+Tab" = "spawn noctalia msg window-switcher hold";
         "Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse";

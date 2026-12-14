@@ -13,6 +13,7 @@
       "nix-command"
       "flakes"
     ];
+    warn-dirty = false;
     extra-substituters = [ "https://noctalia.cachix.org" ];
     extra-trusted-public-keys = [
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
@@ -73,16 +74,13 @@
     pulse.enable = true;
   };
 
-  # Desktop: XFCE as fallback, Sway as the main session
-  services.xserver = {
-    enable = true;
-    desktopManager.xfce.enable = true;
-  };
-
   programs.sway = {
     enable = true;
     wrapperFeatures.gtk = true;
   };
+
+  # Noctalia applies the GTK theme via gsettings, which needs dconf.
+  programs.dconf.enable = true;
 
   # Noctalia family: Umbriel session, Noctalia shell, Luciole and Greeter.
   # Sway remains a separate session with its own config untouched.
@@ -104,6 +102,9 @@
 
   programs.steam = {
     enable = true;
+    # Millennium provides the CSS injection point used by Noctalia's Steam
+    # community template.
+    package = pkgs.steamWithMillennium;
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
   };

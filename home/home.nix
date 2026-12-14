@@ -4,13 +4,15 @@
   imports = [
     ./modules/foot.nix
     ./modules/fsel.nix
+    ./modules/kitty.nix
     ./modules/librewolf.nix
     ./modules/luciole.nix
     ./modules/noctalia.nix
+    ./modules/nvim.nix
     ./modules/sway.nix
     ./modules/terminal.nix
+    ./modules/theming.nix
     ./modules/umbriel.nix
-    ./modules/vis.nix
     ./modules/waybar.nix
     ./modules/yazi.nix
   ];
@@ -22,8 +24,8 @@
   home.homeDirectory = "/home/neo";
 
   home.sessionVariables = {
-    EDITOR = "vis";
-    VISUAL = "vis";
+    EDITOR = "nvim";
+    VISUAL = "nvim";
   };
 
   home.packages = with pkgs; [
@@ -39,16 +41,10 @@
     inputs.radmin-vpn-linux.packages.${stdenv.hostPlatform.system}.default
 
     # Wayland / Sway
-    btop
     grim
     slurp
     wl-clipboard
     pavucontrol
-
-    # Games
-    bastet
-    ninvaders
-    armagetronad
 
     # Minecraft: Prism fork with offline accounts and integrated Ely.by.
     (callPackage ../pkgs/freesmlauncher.nix { })

@@ -16,7 +16,7 @@
       opener = {
         edit = [
           {
-            run = ''${pkgs.vis}/bin/vis "%s"'';
+            run = ''nvim %s'';
             desc = "$EDITOR";
             for = "unix";
             block = true;
@@ -29,13 +29,13 @@
       enable = true;
       plugins = {
         copy-file-contents.enable = true;
-        full-border.enable = true;
+#       full-border.enable = true;
 
-        relative-motions = {
-          enable = true;
-          show_numbers = "relative_absolute";
-          show_motion = true;
-        };
+#       relative-motions = {
+#         enable = true;
+#         show_numbers = "relative_absolute";
+#         show_motion = true;
+#       };
       };
     };
   };
