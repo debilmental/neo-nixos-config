@@ -110,7 +110,6 @@ in
         "noctalia/umbriel-companion"
         "thaer99ob/default-apps"
         "dotnetrob/cat"
-        "icefish/phone-connect"
         "omerfuyar/plugin-hub"
       ];
 

@@ -14,11 +14,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    radmin-vpn-linux = {
-      url = "github:baptisterajaut/radmin-vpn-linux";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # YouTube Music TUI client, packaged as a flake by the project.
     ytm-player = {
       url = "github:peternaame-boop/ytm-player";

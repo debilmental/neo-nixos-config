@@ -55,6 +55,7 @@
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
   networking.firewall = rec {
+    trustedInterfaces = [ "radminvpn0" ];
     allowedTCPPortRanges = [ { from = 1714; to = 1764; } ];
     allowedUDPPortRanges = allowedTCPPortRanges;
   };
@@ -78,6 +79,11 @@
     enable = true;
     alsa.enable = true;
     pulse.enable = true;
+  };
+
+  radmin-vpn-linux = {
+    url = "github:baptisterajaut/radmin-vpn-linux";
+    inputs.nixpkgs.follows = "nixpkgs";
   };
 
   programs.sway = {
