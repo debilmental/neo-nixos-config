@@ -29,7 +29,7 @@
         enable = true;
         devices = [ "nodev" ];
         efiSupport = true;
-        useOSProber = true; # Dual-boot with Windows
+        useOSProber = false; # Dual-boot with Windows
       };
     };
 
@@ -49,9 +49,15 @@
     ];
   };
 
+  programs.fuse.userAllowOther = true;
+
   # Network and locale
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
+  networking.firewall = rec {
+    allowedTCPPortRanges = [ { from = 1714; to = 1764; } ];
+    allowedUDPPortRanges = allowedTCPPortRanges;
+  };
   time.timeZone = "America/Sao_Paulo";
   i18n.defaultLocale = "en_US.UTF-8";
 

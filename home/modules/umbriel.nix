@@ -6,6 +6,7 @@
   programs.umbriel = {
     enable = true;
     settings = {
+      output."HDMI-A-1".workspaces = 9;
       include = {
         files = [
           "${inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default}/share/umbriel/config.toml"

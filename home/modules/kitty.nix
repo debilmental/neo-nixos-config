@@ -9,8 +9,9 @@
     };
     settings = {
       window_padding_width = 8;
+      cursor_blink_interval = 0;
       cursor_shape = "beam";
-      cursor_beam_thickness = 2;
+      cursor_beam_thickness = "3.5";
       cursor_trail = 3;
       cursor_trail_decay = "0.1 0.4";
       confirm_os_window_close = 0;

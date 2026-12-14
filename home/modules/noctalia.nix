@@ -39,7 +39,7 @@ in
         shadow = false;
         start = [
           "launcher"
-          "widget_2"
+          "wallpaper"
           "workspaces"
           "media"
         ];
@@ -111,7 +111,6 @@ in
         "thaer99ob/default-apps"
         "dotnetrob/cat"
         "icefish/phone-connect"
-        "ashur-d/wallpaper-widget"
         "omerfuyar/plugin-hub"
       ];
 
@@ -137,9 +136,9 @@ in
         builtin = "Ayu";
         community_palette = "Oxide";
         mode = "dark";
-        pure_black_dark = true;
+        pure_black_dark = false;
         source = "wallpaper";
-        wallpaper_scheme = "faithful";
+        wallpaper_scheme = "m3-tonal-spot";
 
         templates = {
           enable_builtin_templates = true;
@@ -153,6 +152,7 @@ in
             "kcolorscheme"
             "kitty"
             "luciole"
+            "pywalfox"
             "qt"
             "umbriel"
           ];
@@ -160,6 +160,7 @@ in
           enable_community_templates = true;
           # Steam is a community template in 5.7.0, not a built-in one.
           community_ids = [
+            "pywalfox"
             "blender"
             "gimp"
             "steam"
@@ -168,6 +169,11 @@ in
       };
 
       wallpaper = {
+        edge_smoothness = 0;
+        fill_color = "#000000";
+        fill_mode = "center";
+        transition = [ "disc" "pixel" ];
+        transition_duration = 1100;
         default.path = "${wallpaper}";
         last.path = "${wallpaper}";
         monitors."HDMI-A-1".path = "${wallpaper}";
@@ -191,7 +197,6 @@ in
         };
 
         widget.type = "omerfuyar/plugin-hub:widget";
-        widget_2.type = "ashur-d/wallpaper-widget:widget";
 
         workspaces = {
           capsule_padding = 25;

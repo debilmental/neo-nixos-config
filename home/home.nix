@@ -28,12 +28,21 @@
     VISUAL = "nvim";
   };
 
+  services.kdeconnect = {
+    enable = true;
+    indicator = true; # Optional: adds the system tray icon (useful on WMs/bars with tray support)
+  };
+
   home.packages = with pkgs; [
     git
     vesktop
     heroic
     inkscape
     kdePackages.kdenlive
+
+    glib   # Provides gdbus, which the plugin needs to talk to kdeconnectd
+    sshfs  # Required for the "Browse files" button
+    fuse3  # Required by sshfs to mount the filesystem
 
     # YouTube Music: native desktop client (ytm-rs) and TUI client (ytm-player).
     (callPackage ../pkgs/ytm-rs-bin.nix { })
