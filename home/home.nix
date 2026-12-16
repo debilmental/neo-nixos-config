@@ -47,7 +47,6 @@
     # YouTube Music: native desktop client (ytm-rs) and TUI client (ytm-player).
     (callPackage ../pkgs/ytm-rs-bin.nix { })
     inputs.ytm-player.packages.${stdenv.hostPlatform.system}.ytm-player-full
-    inputs.radmin-vpn-linux.packages.${stdenv.hostPlatform.system}.default
 
     # Wayland / Sway
     grim

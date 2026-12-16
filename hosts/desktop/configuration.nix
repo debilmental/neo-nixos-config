@@ -81,11 +81,6 @@
     pulse.enable = true;
   };
 
-  radmin-vpn-linux = {
-    url = "github:baptisterajaut/radmin-vpn-linux";
-    inputs.nixpkgs.follows = "nixpkgs";
-  };
-
   programs.sway = {
     enable = true;
     wrapperFeatures.gtk = true;
