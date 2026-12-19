@@ -14,9 +14,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    areofyl-fetch.url = "github:areofyl/fetch";
+
     # YouTube Music TUI client, packaged as a flake by the project.
     ytm-player = {
       url = "github:peternaame-boop/ytm-player";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Adaptive readahead daemon (prefetches likely-used files into RAM).
+    preload-ng = {
+      url = "github:miguel-b-p/preload-ng";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

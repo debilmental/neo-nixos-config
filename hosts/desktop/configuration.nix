@@ -3,8 +3,10 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./noctalia-greeter.nix
     inputs.umbriel.nixosModules.default
     inputs.noctalia-greeter.nixosModules.default
+    inputs.preload-ng.nixosModules.default
   ];
 
   # Nix
@@ -56,8 +58,23 @@
   networking.networkmanager.enable = true;
   networking.firewall = rec {
     trustedInterfaces = [ "radminvpn0" ];
-    allowedTCPPortRanges = [ { from = 1714; to = 1764; } ];
-    allowedUDPPortRanges = allowedTCPPortRanges;
+    allowedTCPPorts = [ 22000 ];
+    allowedUDPPorts = [
+      22000
+      21027
+    ];
+    allowedTCPPortRanges = [
+      {
+        from = 1714;
+        to = 1764;
+      }
+    ];
+    allowedUDPPortRanges = [
+      {
+        from = 1714;
+        to = 1764;
+      }
+    ];
   };
   time.timeZone = "America/Sao_Paulo";
   i18n.defaultLocale = "en_US.UTF-8";
@@ -81,22 +98,21 @@
     pulse.enable = true;
   };
 
+  # Preload-NG: learns app usage and prefetches binaries/libs into RAM.
+  # NOTE: keep enabled only on HDD-backed systems; on SSD/NVMe it can add
+  # unnecessary RAM/I/O pressure with little benefit.
+  services.preload-ng.enable = true;
+
   programs.sway = {
     enable = true;
     wrapperFeatures.gtk = true;
   };
 
-  # Noctalia applies the GTK theme via gsettings, which needs dconf.
-  programs.dconf.enable = true;
+  # Noctalia applies the GTK theme via gsettings, which needs dconf. programs.dconf.enable = true;
 
   # Noctalia family: Umbriel session, Noctalia shell, Luciole and Greeter.
   # Sway remains a separate session with its own config untouched.
   programs.umbriel.enable = true;
-
-  services.displayManager.noctalia-greeter = {
-    enable = true;
-    settings.keyboard.layout = "us";
-  };
 
   services.gvfs.enable = true; # Luciole trash and remote folders
   services.upower.enable = true;

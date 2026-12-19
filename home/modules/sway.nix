@@ -100,6 +100,10 @@ in
         "${modifier}+Return" = "exec ${terminal}";
         "${modifier}+q" = "kill";
         "Print" = "exec grim -g \"$(slurp)\" - | wl-copy";
+
+        # Gamma-based brightness (for TVs / displays without DDC backlight).
+        "XF86MonBrightnessUp" = "exec tv-brightness up";
+        "XF86MonBrightnessDown" = "exec tv-brightness down";
       };
     };
     extraConfig = ''

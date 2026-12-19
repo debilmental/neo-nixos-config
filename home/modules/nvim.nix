@@ -32,17 +32,41 @@ in
     viAlias = true;
     vimAlias = true;
 
-    plugins = with pkgs.vimPlugins; [
-      noctalia-nvim
-      transparent-nvim     # Transparent background
-      dired-nvim           # Primary Emacs-style Dired file manager
-      nui-nvim             # Required dependency for dired-nvim
-      nvim-web-devicons    # File/folder icons for dired.nvim & oil.nvim
-      oil-nvim             # Secondary buffer-editing file manager (:Oil or <leader>fo)
-      vim-visual-multi     # Multiple cursors (just like vis)
-      nvim-autopairs       # Auto-close brackets/quotes (vis-autoclose)
-      nvim-colorizer-lua   # Hex color previews (vis-colorizer)
-    ];
+  # CLI tools & Language Servers available only to Neovim
+  extraPackages = with pkgs; [
+    ripgrep
+    fd
+    nil # or nixd for Nix LSP
+    lua-language-server
+    clang-tools
+  ];
+
+plugins = with pkgs.vimPlugins; [
+  # Theme & UI
+  noctalia-nvim
+  nvim-web-devicons
+  mini-statusline
+
+  # Navigation & Search
+  dired-nvim
+  oil-nvim
+  nui-nvim
+  oil-nvim
+  plenary-nvim
+  telescope-nvim
+  which-key-nvim
+
+  # Coding, LSP & Git
+  nvim-treesitter.withAllGrammars
+  nvim-lspconfig
+  blink-cmp
+  gitsigns-nvim
+  nvim-autopairs
+  nvim-colorizer-lua
+  vim-visual-multi
+  render-markdown-nvim
+  orgmode
+];
 
     initLua = ''
       -- Leader key (Space, matching your " fm" mapping in vis)
@@ -79,12 +103,21 @@ in
         vim.cmd.colorscheme("noctalia")
       end
 
-      require("transparent").setup({
-        extra_groups = { "NormalFloat", "DiredNormal", "FloatBorder" },
-      })
-
-      -- Auto-close pairs & 6-digit hex colorizer
+      require('render-markdown').setup()
+      require('mini.statusline').setup()
+      require('gitsigns').setup()
+      require('which-key').setup()
       require("nvim-autopairs").setup({})
+      require('blink.cmp').setup({
+        keymap = { preset = 'default' }, -- <C-y> accepts; use 'enter' preset if you want <CR> to accept
+        completion = {
+          accept = {
+            auto_brackets = {
+              enabled = true,
+            },
+          },
+        },
+      })
       require("colorizer").setup({
         "*",
       }, {
@@ -93,7 +126,13 @@ in
         names = false,
       })
 
-      -- Primary file manager: dired.nvim (with icons enabled)
+    -- Org-mode setup
+    require('orgmode').setup({
+      org_agenda_files = '~/hentai/n/**/*',
+      org_default_notes_file = '~/hentai/n/refile.org',
+    })
+
+      -- File manager: dired.nvim (with icons enabled)
       require("dired").setup({
         path_separator = "/",
         show_hidden = true,
@@ -126,6 +165,8 @@ in
       vim.keymap.set("n", "-", "<CMD>Dired<CR>", { desc = "Open parent folder in Dired" })
       vim.keymap.set("n", "<leader>fm", "<CMD>Dired<CR>", { desc = "Open current folder in Dired" })
       vim.keymap.set("n", "<leader>fo", "<CMD>Oil<CR>", { desc = "Open folder in Oil (editable buffer)" })
+
+      vim.lsp.enable({ 'nil_ls', 'lua_ls', 'clangd' })
     '';
   };
 

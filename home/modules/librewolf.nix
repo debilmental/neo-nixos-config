@@ -1,10 +1,96 @@
 { config, ... }:
 
 let
-  # `browser.uiCustomization.state` copied from the live profile. It preserves
-  # the vertical-tab / hidden-tabstrip toolbar layout together with the
-  # extension buttons for the add-ons installed below.
-  uiCustomizationState = ''{"placements":{"widget-overflow-fixed-list":[],"unified-extensions-area":["userchrome-toggle_joolee_nl-browser-action","addon_fastforward_team-browser-action","enhancerforyoutube_maximerf_addons_mozilla_org-browser-action","_aecec67f-0d10-4fa7-b7c7-609a2db280cf_-browser-action","_7a7a4a92-a2a0-41d1-9fd7-1e92480d612d_-browser-action","addon_darkreader_org-browser-action","userchromecompanion_soulhotel_net-browser-action","firefoxcolor_mozilla_com-browser-action","_91aa3897-2634-4a8a-9092-279db23a7689_-browser-action","glance-preview_firefox-extension_local-browser-action","pywalfox_frewacom_org-browser-action"],"nav-bar":["_3c078156-979c-498b-8990-85f7987dd929_-browser-action","ublock0_raymondhill_net-browser-action","_57e8684d-5ae8-47d6-93c9-f870ef0e40a3_-browser-action","back-button","forward-button","vertical-spacer","urlbar-container","fxa-toolbar-menu-button","reset-pbm-toolbar-button","unified-extensions-button","smartwindow-group-tabs-button","ai-window-toggle","78272b6fa58f4a1abaac99321d503a20_proton_me-browser-action"],"toolbar-menubar":["menubar-items"],"TabsToolbar":[],"vertical-tabs":["tabbrowser-tabs"],"PersonalToolbar":["personal-bookmarks"]},"seen":["reset-pbm-toolbar-button","developer-button","screenshot-button","ublock0_raymondhill_net-browser-action","addon_fastforward_team-browser-action","enhancerforyoutube_maximerf_addons_mozilla_org-browser-action","_aecec67f-0d10-4fa7-b7c7-609a2db280cf_-browser-action","_7a7a4a92-a2a0-41d1-9fd7-1e92480d612d_-browser-action","userchrome-toggle_joolee_nl-browser-action","_3c078156-979c-498b-8990-85f7987dd929_-browser-action","_57e8684d-5ae8-47d6-93c9-f870ef0e40a3_-browser-action","addon_darkreader_org-browser-action","userchromecompanion_soulhotel_net-browser-action","firefoxcolor_mozilla_com-browser-action","_91aa3897-2634-4a8a-9092-279db23a7689_-browser-action","78272b6fa58f4a1abaac99321d503a20_proton_me-browser-action","glance-preview_firefox-extension_local-browser-action","pywalfox_frewacom_org-browser-action"],"dirtyAreaCache":["nav-bar","TabsToolbar","vertical-tabs","toolbar-menubar","PersonalToolbar","unified-extensions-area"],"currentVersion":28,"newElementCount":15}'';
+  # Declarative Firefox/LibreWolf toolbar layout.
+  # Edit the lists below, then rebuild to apply.
+  #
+  # Common built-in item IDs:
+  #   back-button, forward-button, stop-reload-button, home-button,
+  #   urlbar-container, downloads-button, fxa-toolbar-menu-button,
+  #   unified-extensions-button, sidebar-button, vertical-spacer,
+  #   personal-bookmarks, tabbrowser-tabs
+  #
+  # Extension button IDs usually look like:
+  #   "{addon-guid}-browser-action" or "name@example.com-browser-action"
+  # (You can find an ID from about:debugging or the live profile's prefs.)
+  uiCustomizationState = builtins.toJSON {
+    # Where each toolbar item is placed.
+    placements = {
+      # Top navigation bar (main toolbar).
+      "nav-bar" = [
+        "urlbar-container"
+      ];
+
+      # Vertical tabs sidebar area (used when sidebar.verticalTabs = true).
+      "vertical-tabs" = [
+        "tabbrowser-tabs"
+      ];
+
+      # Hidden because this config uses vertical tabs + custom userChrome.
+      "TabsToolbar" = [ ];
+
+      # Bookmarks toolbar (visibility controlled by browser.toolbars.bookmarks.visibility).
+      "PersonalToolbar" = [
+        "personal-bookmarks"
+      ];
+
+      # Menu bar (File/Edit/View...) - usually hidden.
+      "toolbar-menubar" = [
+        "menubar-items"
+      ];
+
+      # Extensions button overflow menu.
+      "unified-extensions-area" = [
+        "userchrome-toggle_joolee_nl-browser-action"
+        "addon_fastforward_team-browser-action"
+        "enhancerforyoutube_maximerf_addons_mozilla_org-browser-action"
+        "_aecec67f-0d10-4fa7-b7c7-609a2db280cf_-browser-action" # Violentmonkey
+        "_7a7a4a92-a2a0-41d1-9fd7-1e92480d612d_-browser-action" # (extension)
+        "addon_darkreader_org-browser-action"
+        "userchromecompanion_soulhotel_net-browser-action"
+        "_91aa3897-2634-4a8a-9092-279db23a7689_-browser-action" # Zen Internet
+        "glance-preview_firefox-extension_local-browser-action"
+        "pywalfox_frewacom_org-browser-action"
+      ];
+
+      # Customize-toolbar overflow panel.
+      "widget-overflow-fixed-list" = [ ];
+    };
+
+    # Items Firefox has seen (keeps it from re-adding defaults unexpectedly).
+    seen = [
+      "reset-pbm-toolbar-button"
+      "developer-button"
+      "screenshot-button"
+      "ublock0_raymondhill_net-browser-action"
+      "addon_fastforward_team-browser-action"
+      "enhancerforyoutube_maximerf_addons_mozilla_org-browser-action"
+      "_aecec67f-0d10-4fa7-b7c7-609a2db280cf_-browser-action"
+      "_7a7a4a92-a2a0-41d1-9fd7-1e92480d612d_-browser-action"
+      "userchrome-toggle_joolee_nl-browser-action"
+      "_3c078156-979c-498b-8990-85f7987dd929_-browser-action"
+      "_57e8684d-5ae8-47d6-93c9-f870ef0e40a3_-browser-action"
+      "addon_darkreader_org-browser-action"
+      "userchromecompanion_soulhotel_net-browser-action"
+      "firefoxcolor_mozilla_com-browser-action"
+      "_91aa3897-2634-4a8a-9092-279db23a7689_-browser-action"
+      "78272b6fa58f4a1abaac99321d503a20_proton_me-browser-action"
+      "glance-preview_firefox-extension_local-browser-action"
+      "pywalfox_frewacom_org-browser-action"
+    ];
+
+    dirtyAreaCache = [
+      "nav-bar"
+      "TabsToolbar"
+      "vertical-tabs"
+      "toolbar-menubar"
+      "PersonalToolbar"
+      "unified-extensions-area"
+    ];
+
+    currentVersion = 28;
+    newElementCount = 15;
+  };
 
   # Installable directly from AMO, so no NUR/flake input is needed.
   amo = slug: {
@@ -31,7 +117,6 @@ let
     "addon@fastforward.team" = amo "fastforwardteam";
     "{aecec67f-0d10-4fa7-b7c7-609a2db280cf}" = amo "violentmonkey";
     "enhancerforyoutube@maximerf.addons.mozilla.org" = amo "enhancer-for-youtube";
-    "FirefoxColor@mozilla.com" = amo "firefox-color";
     "glance-preview@firefox-extension.local" = amo "glance-link-preview";
     "pywalfox@frewacom.org" = amo "pywalfox";
     "uBlock0@raymondhill.net" = amo "ublock-origin" // {
@@ -70,8 +155,8 @@ in
 
       '';
 
- #     userContent = ''
- #    '';
+      #     userContent = ''
+      #    '';
 
       # Non-default values extracted from the live profile's prefs.js.
       # Runtime state (timestamps, sync bookkeeping, extension storage UUIDs,

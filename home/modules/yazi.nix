@@ -10,13 +10,13 @@
     enableFishIntegration = true; # 'y' exits into the selected directory
     settings = {
       mgr = {
-        show_hidden = true;
+        show_hidden = false;
         show_symlink = true;
       };
       opener = {
         edit = [
           {
-            run = ''nvim %s'';
+            run = "nvim %s";
             desc = "$EDITOR";
             for = "unix";
             block = true;
@@ -29,13 +29,13 @@
       enable = true;
       plugins = {
         copy-file-contents.enable = true;
-#       full-border.enable = true;
+        #       full-border.enable = true;
 
-#       relative-motions = {
-#         enable = true;
-#         show_numbers = "relative_absolute";
-#         show_motion = true;
-#       };
+        #       relative-motions = {
+        #         enable = true;
+        #         show_numbers = "relative_absolute";
+        #         show_motion = true;
+        #       };
       };
     };
   };

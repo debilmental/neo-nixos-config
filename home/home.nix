@@ -2,7 +2,9 @@
 
 {
   imports = [
+    ./modules/brightness.nix
     ./modules/foot.nix
+    ./modules/fetch.nix
     ./modules/fsel.nix
     ./modules/kitty.nix
     ./modules/librewolf.nix
@@ -10,6 +12,7 @@
     ./modules/noctalia.nix
     ./modules/nvim.nix
     ./modules/sway.nix
+    ./modules/sync.nix
     ./modules/terminal.nix
     ./modules/theming.nix
     ./modules/umbriel.nix
@@ -40,9 +43,9 @@
     inkscape
     kdePackages.kdenlive
 
-    glib   # Provides gdbus, which the plugin needs to talk to kdeconnectd
-    sshfs  # Required for the "Browse files" button
-    fuse3  # Required by sshfs to mount the filesystem
+    glib # Provides gdbus, which the plugin needs to talk to kdeconnectd
+    sshfs # Required for the "Browse files" button
+    fuse3 # Required by sshfs to mount the filesystem
 
     # YouTube Music: native desktop client (ytm-rs) and TUI client (ytm-player).
     (callPackage ../pkgs/ytm-rs-bin.nix { })

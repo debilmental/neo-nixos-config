@@ -110,7 +110,6 @@ in
         "noctalia/umbriel-companion"
         "thaer99ob/default-apps"
         "dotnetrob/cat"
-        "omerfuyar/plugin-hub"
       ];
 
       shell = {
@@ -143,6 +142,8 @@ in
           enable_builtin_templates = true;
           # Verified against Noctalia 5.7.0's assets/templates/builtin.toml.
           # GTK is split into gtk3/gtk4; there is no template named "gtk".
+          # "neovim" is NOT a built-in template in 5.7.0, so we generate the
+          # palette file that noctalia.nvim expects via a user template below.
           builtin_ids = [
             "btop"
             "cava"
@@ -164,6 +165,16 @@ in
             "gimp"
             "steam"
           ];
+
+          # Noctalia 5.7.0 has no built-in neovim template. noctalia.nvim reads
+          # a token-style JSON palette from ~/.config/noctalia/colors.json by
+          # default, so we render that file from the active Noctalia palette.
+          user = {
+            neovim = {
+              input_path = "${./templates/noctalia-nvim-colors.json}";
+              output_path = "$XDG_CONFIG_HOME/noctalia/colors.json";
+            };
+          };
         };
       };
 
@@ -171,7 +182,10 @@ in
         edge_smoothness = 0;
         fill_color = "#000000";
         fill_mode = "center";
-        transition = [ "disc" "pixel" ];
+        transition = [
+          "disc"
+          "pixel"
+        ];
         transition_duration = 1100;
         default.path = "${wallpaper}";
         last.path = "${wallpaper}";
@@ -194,8 +208,6 @@ in
           glyph_position = "after";
           match_adjacent_spacing = true;
         };
-
-        widget.type = "omerfuyar/plugin-hub:widget";
 
         workspaces = {
           capsule_padding = 25;

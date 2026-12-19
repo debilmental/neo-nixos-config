@@ -18,10 +18,22 @@ in
     # Plugins managed declaratively via Home Manager (Nix-native).
     # fisher is also installed so you can manage plugins imperatively if you want.
     plugins = [
-      { name = "fisher"; src = fisher; }
-      { name = "pure"; src = pkgs.fishPlugins.pure.src; }
-      { name = "z"; src = pkgs.fishPlugins.z.src; }
-      { name = "done"; src = pkgs.fishPlugins.done.src; }
+      {
+        name = "fisher";
+        src = fisher;
+      }
+      {
+        name = "pure";
+        src = pkgs.fishPlugins.pure.src;
+      }
+      {
+        name = "z";
+        src = pkgs.fishPlugins.z.src;
+      }
+      {
+        name = "done";
+        src = pkgs.fishPlugins.done.src;
+      }
     ];
 
     shellAliases = {
@@ -29,6 +41,9 @@ in
       update = "nix flake update --flake ~/nixos";
       gadd = "git add -A";
       gpush = "git push";
+      gcommit = "git commit -m";
+      d = "nvim -c Dired";
+      o = "nvim -c Oil";
     };
   };
 
